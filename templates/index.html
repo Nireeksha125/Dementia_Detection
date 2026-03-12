@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dementia Detection AI</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    width: 420px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #777;
+}
+
+.mic-btn {
+    margin-top: 25px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: none;
+    background: #ff4b5c;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+    box-shadow: 0px 6px 15px rgba(255,75,92,0.5);
+    transition: 0.3s;
+}
+
+.mic-btn:hover {
+    transform: scale(1.1);
+}
+
+/* pulse animation */
+.mic-btn::after {
+    content: '';
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,75,92,0.5);
+    top: 0;
+    left: 0;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {transform: scale(1); opacity: 1;}
+    100% {transform: scale(1.5); opacity: 0;}
+}
+
+.status {
+    margin-top: 15px;
+    color: #555;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.normal {
+    background: #e6ffed;
+    color: #1a7f37;
+}
+
+.dementia {
+    background: #ffe6e6;
+    color: #b30000;
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧠 Dementia Detection AI</h1>
+<div class="subtitle">Early detection using speech analysis</div>
+
+<form action="/predict" method="post" id="form">
+    <button type="submit" class="mic-btn">🎤</button>
+</form>
+
+<div class="status" id="statusText">
+    Click the microphone and speak
+</div>
+
+{% if prediction_text %}
+    <div class="result {% if 'No Dementia' in prediction_text %}normal{% else %}dementia{% endif %}">
+        {{ prediction_text }}
+    </div>
+{% endif %}
+
+<div class="footer">
+    AI-based Cognitive Health Screening Tool
+</div>
+
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function() {
+    document.getElementById("statusText").innerText = "Listening... Please speak";
+});
+</script>
+
+</body>
+</html>
